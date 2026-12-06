@@ -1,22 +1,23 @@
 class Solution {
     public List<Integer> findAnagrams(String s, String p) {
-        List <Integer> list=new ArrayList<>();
-        char[] parr=p.toCharArray();
-        Arrays.sort(parr);
-        String psorted=new String(parr);
-        int n=p.length();
-        for(int i=0;i<=s.length()-n;i++){
-            String sub=s.substring(i,i+n);
-            char[] sarr=sub.toCharArray();
-            Arrays.sort(sarr);
-            String ssorted=new String(sarr);
+        List<Integer> list = new ArrayList<>();
+        if(p.length()>s.length())return list;
+         int[] need = new int[26];
+        int[] window = new int[26];
+        for(int i=0;i<p.length();i++){
+            need[p.charAt(i)-'a']++;
+            window[s.charAt(i)-'a']++;
+        }
+        if(java.util.Arrays.equals(need,window))list.add(0);
 
-            if(psorted.equals(ssorted)){
-                list.add(i);
-            }
-
+        for(int i=p.length();i<s.length();i++){
+            window[s.charAt(i)-'a']++;
+            window[s.charAt(i-p.length())-'a']--;
+             if(java.util.Arrays.equals(need,window))list.add(i-p.length()+1);
         }
         return list;
+
+
         
     }
 }
