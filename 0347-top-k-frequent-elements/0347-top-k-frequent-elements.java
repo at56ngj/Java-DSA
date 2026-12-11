@@ -1,31 +1,26 @@
-    class Solution {
-        public int[] topKFrequent(int[] nums, int k) {
-            HashMap <Integer,Integer> map=new HashMap<>();
-            PriorityQueue<int[]> pq=new PriorityQueue<>((a,b)->a[1]-b[1]);
-            for(int i=0;i<nums.length;i++){
-                if(map.containsKey(nums[i])){
-                    map.put(nums[i],map.get(nums[i])+1);
-                }
-                else{
-                    map.put(nums[i],1);
-                }
-            }
-            for(int key:map.keySet()){
-                pq.add(new int[]{key,map.get(key)});
+import java.util.*;
 
-                if(pq.size()>k){
-                    pq.poll();
-                }
-            }
-            int arr[]=new int[k];
-            for(int i=0;i<k;i++){
-                arr[i]=pq.poll()[0];
-            }
-            return arr;
-
-
-
-
-            
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        // Step 1: count each number
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int n : nums) {
+            map.put(n, map.getOrDefault(n, 0) + 1);
         }
+
+        // Step 2: sort the numbers by count, highest first
+        List<Integer> list = new ArrayList<>(map.keySet());
+        list.sort((a, b) -> map.get(b) - map.get(a));
+
+        // Step 3: take the first k
+        int[] res = new int[k];
+        for (int i = 0; i < k; i++) {
+            res[i] = list.get(i);
+        }
+        return res;
     }
+}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
