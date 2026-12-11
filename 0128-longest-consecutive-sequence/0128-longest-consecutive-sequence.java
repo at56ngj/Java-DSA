@@ -1,25 +1,29 @@
 class Solution {
     public int longestConsecutive(int[] nums) {
         HashSet <Integer> set=new HashSet<>();
-        int count=0;
-        for(int i=0;i<nums.length;i++){
-            set.add(nums[i]);
+        for(int num : nums){
+            set.add(num);
         }
         
-       for(int num:set){
-        if(!set.contains(num-1)){
-            int cnt=1;
-            int currentnum=num;
-
-            while(set.contains(currentnum+1)){
-                currentnum++;
-                cnt++;
+        int best=0;
+        for(int val:set){
+            if(!set.contains(val-1)){
+                int i=val;
+                int count=1;
+                while(set.contains(i+1)){
+                    count++;
+                    i++;
+                }
+             best=Math.max(best,count);
+                
             }
-            count=Math.max(count,cnt);
-
+           
         }
+        return best;
         
-       }
-       return count;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
